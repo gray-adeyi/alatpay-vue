@@ -1,0 +1,56 @@
+import { inject } from "vue";
+import type { ALATPayContext, InitPayPayload } from "../types";
+import { ALATPAY_CONTEXT_KEY } from "../plugins/alatpay";
+
+const ALATPAY_WEB_SCRIPT_URL = "https://web.alatpay.ng/js/alatpay.js";
+
+export default function () {
+  const alatpayContext = inject<ALATPayContext>(ALATPAY_CONTEXT_KEY);
+
+  async function setupALATPay(payload: InitPayPayload) {
+    if (!alatpayContext) throw new Error("Unable to load alatpay context");
+    await loadALATPayWebScript();
+    const { apiKey, businessId, color, currency } = alatpayContext.config;
+    const setupConfig = {
+      ...payload,
+      currency: payload.currency || currency,
+      apiKey,
+      businessId,
+      color,
+    };
+    return window.Alatpay.setup(setupConfig);
+  }
+
+  return {
+    setupALATPay,
+  };
+}
+
+function loadALATPayWebScript(): Promise<unknown> {
+  return new Promise((resolve, reject) => {
+    const existingScript = document.querySelector(
+      `script[src="${ALATPAY_WEB_SCRIPT_URL}"]`,
+    );
+    if (existingScript) {
+      resolve(undefined);
+    }
+
+    const script = document.createElement("script");
+    script.src = ALATPAY_WEB_SCRIPT_URL;
+    script.async = true;
+
+    script.onload = () => {
+      resolve(undefined);
+    };
+
+    script.onerror = () => {
+      reject(
+        new Error(
+          `Failed to load ALATPay web script: ${ALATPAY_WEB_SCRIPT_URL}`,
+        ),
+      );
+    };
+
+    document.head.appendChild(script);
+  });
+}
