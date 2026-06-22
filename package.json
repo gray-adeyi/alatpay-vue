@@ -1,0 +1,53 @@
+{
+  "name": "@gray-adeyi/alatpay-vue",
+  "version": "0.0.0",
+  "description": "A Vue plugin for ALATPay integration",
+  "keywords": [
+    "alatpay",
+    "plugin",
+    "vue",
+    "vue3"
+  ],
+  "bugs": {
+    "url": "https://github.com/gray-adeyi/alatpay-vue/issues"
+  },
+  "license": "MIT",
+  "author": "Gbenga Adeyi <adeyigbenga005@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gray-adeyi/alatpay-vue.git"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "package.json"
+  ],
+  "type": "module",
+  "module": "dist/alatpay-vue.es.js",
+  "types": "dist/alatpay-vue.es.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/alatpay-vue.es.js"
+    },
+    "./styles": "./dist/alatpay-vue.css"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc -b && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "^3.5.34"
+  },
+  "devDependencies": {
+    "@types/node": "^24.12.3",
+    "@vitejs/plugin-vue": "^6.0.6",
+    "@vue/tsconfig": "^0.9.1",
+    "typescript": "~6.0.2",
+    "vite": "^8.0.12",
+    "vite-plugin-dts": "^5.0.2",
+    "vite-svg-loader": "^5.1.1",
+    "vue-tsc": "^3.2.8"
+  }
+}
