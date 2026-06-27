@@ -48,7 +48,7 @@ import { initALATPay } from "@gray-adeyi/alatpay-vue";
 
 // The `initALATPay` function returns  a plugin that provides the ALATPayCotext context and also registers the 
 // `ALATPayButton` component to your project. The `initALATPay` function takes in an optional config with a type 
-// definition of `ALATPayInitConfig` which let's you configure alatpay with your publicKey,businessID, currency, color 
+// definition of `ALATPayInitConfig` which let's you configure alatpay with your publicKey,businessId, currency, color 
 // e.t.c. You don't need to provide this optional config if your alatpay's integration public key is set in your 
 // environmental variables as `VITE_ALATPAY_PUBLIC_KEY` and `VITE_ALATPAY_BUSINESS_ID` and your preferred currency is NGN. In a situation where this environmental variable is set and 
 // a publicKey is provided in the configs, the publicKey in the configs takes precedence.
@@ -68,7 +68,7 @@ Use the `ALATPayButton` component where payment needs to be initiated.
 // File src/App.vue
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import '@gray-adeyi/alattpay-vue/styles'// Import default ALATPay Button styling
+import '@gray-adeyi/alatpay-vue/styles'// Import default ALATPay Button styling
 import type { TransactionResponse, InitPayPayload } from "@gray-adeyi/alatpay-vue";
 
 const amount = ref(1000);
@@ -88,7 +88,7 @@ const payload = computed(() => ({
   lastName: customer.value.lastName,
   amount: finalAmount.value,
   onTransacation: (response: TransactionResponse) => {/* do something with the response data */},
-} as InitPayPayload));
+} satisfies InitPayPayload));
 </script>
 
 <template>
