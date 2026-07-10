@@ -128,8 +128,8 @@ export type InitPayPayload = {
 };
 
 export type ALATPayInitConfig = {
-  publicKey?: string;
-  businessId?: string;
+  publicKey: string;
+  businessId: string;
   color?: string;
   currency: Currency;
 };
