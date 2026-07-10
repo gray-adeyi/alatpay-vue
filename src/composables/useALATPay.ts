@@ -4,7 +4,7 @@ import { ALATPAY_CONTEXT_KEY } from "../plugins/alatpay";
 
 const ALATPAY_WEB_SCRIPT_URL = "https://web.alatpay.ng/js/alatpay.js";
 
-export default function () {
+export default function useALATPay() {
   const alatpayContext = inject<ALATPayContext>(ALATPAY_CONTEXT_KEY);
 
   async function setupALATPay(payload: InitPayPayload) {
