@@ -1,6 +1,6 @@
 {
   "name": "@gray-adeyi/alatpay-vue",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "A Vue plugin for ALATPay integration",
   "keywords": [
     "alatpay",
