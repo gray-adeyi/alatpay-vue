@@ -44,19 +44,23 @@ plugin like so.
 
 import { createApp } from "vue";
 import App from "./App.vue";
-import { initALATPay } from "@gray-adeyi/alatpay-vue";
+import { initALATPay, Currency } from "@gray-adeyi/alatpay-vue";
 
 // The `initALATPay` function returns  a plugin that provides the ALATPayCotext context and also registers the 
-// `ALATPayButton` component to your project. The `initALATPay` function takes in an optional config with a type 
-// definition of `ALATPayInitConfig` which let's you configure alatpay with your publicKey,businessId, currency, color 
-// e.t.c. You don't need to provide this optional config if your alatpay's integration public key is set in your 
-// environmental variables as `VITE_ALATPAY_PUBLIC_KEY` and `VITE_ALATPAY_BUSINESS_ID` and your preferred currency is NGN. In a situation where this environmental variable is set and 
-// a publicKey is provided in the configs, the publicKey in the configs takes precedence.
+// `ALATPayButton` component to your project. The `initALATPay` function takes in a config with a type
+// definition of `ALATPayInitConfig` which let's you configure alatpay with your publicKey,businessId, currency & color
+// Add the following environmental variables to your .env file 
+// VITE_ALATPAY_PUBLIC_KEY=<your-alatpay-public-key>
+// VITE_ALATPAY_BUSINESS_ID=<your-alatpay-business-id>
 
 const app = createApp(App);
 
 // Initialize alatpay plugin
-const alatpay = initALATPay(); // You may choose to provide additional configs.
+const alatpay = initALATPay({
+publicKey: import.meta.env.VITE_ALATPAY_PUBLIC_KEY,
+  businessId: import.meta.env.VITE_ALATPAY_BUSINESS_ID,
+  currency: Currency.NGN
+}); 
 // Use the plugin
 app.use(alatpay);
 app.mount("#app");
