@@ -1,7 +1,8 @@
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
-import dts from "vite-plugin-dts";
+import dts from "unplugin-dts/vite";
 import svgLoader from "vite-svg-loader";
+import { resolve } from "node:path";
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -9,13 +10,15 @@ export default defineConfig({
     vue(),
     svgLoader(),
     dts({
-      tsconfigPath: "./tsconfig.app.json",
+      processor: "vue",
       insertTypesEntry: true,
+      bundleTypes: true,
+      tsconfigPath: "./tsconfig.app.json",
     }),
   ],
   build: {
     lib: {
-      entry: "./mod.ts",
+      entry: resolve(__dirname, "src/mod.ts"),
       name: "@gray-adeyi/alatpay-vue",
       formats: ["es"],
       fileName: (format) => `alatpay-vue.${format}.js`,
