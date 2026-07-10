@@ -68,7 +68,7 @@ button {
   border: none;
   font-size: 14px;
 
-  &:disbled {
+  &:disabled {
     opacity: 0.9;
     cursor: not-allowed;
   }
