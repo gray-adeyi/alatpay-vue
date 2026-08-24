@@ -15,8 +15,8 @@ export default function useALATPay() {
       onClose: () => {
         console.warn("ALATPay onClose event not handled");
       },
-      onTransacation: (_response) => {
-        console.warn("ALATPay onTransacation event not handled.");
+      onTransaction: (_response) => {
+        console.warn("ALATPay onTransaction event not handled.");
       },
       ...payload,
       currency: payload.currency || currency,

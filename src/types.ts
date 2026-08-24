@@ -105,7 +105,7 @@ export type ALATPaySetupConfig = {
   currency: Currency;
   phone?: string;
   metadata?: Record<string, any> | null;
-  onTransacation: (response: TransactionResponse) => void;
+  onTransaction: (response: TransactionResponse) => void;
   onClose: () => void;
 };
 
@@ -123,7 +123,7 @@ export type InitPayPayload = {
   phone?: string;
   metadata?: Record<string, any> | null;
   currency?: Currency;
-  onTransacation?: (response: TransactionResponse) => void;
+  onTransaction?: (response: TransactionResponse) => void;
   onClose?: () => void;
 };
 

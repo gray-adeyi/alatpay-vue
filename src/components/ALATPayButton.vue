@@ -24,8 +24,8 @@ const initializePay = async () => {
     ...props.payload,
     onTransaction: (response: TransactionResponse) => {
       console.log(response);
-      props.payload.onTransacation
-        ? props.payload.onTransacation(response)
+      props.payload.onTransaction
+        ? props.payload.onTransaction(response)
         : emit("transaction", response);
       isInitializingPay.value = false;
     },
@@ -40,15 +40,10 @@ const initializePay = async () => {
 </script>
 
 <template>
-  <slot
-    name="button"
-    :initPayWithALATPay="initializePay"
-    :isInitializingPay="isInitializingPay"
-    role="button"
-  >
+  <slot name="button" :initPayWithALATPay="initializePay" :isInitializingPay="isInitializingPay" role="button">
     <button @click="initializePay" :disabled="isInitializingPay">
-      <span>{{ buttonText }}</span
-      ><Spinner v-if="isInitializingPay" />
+      <span>{{ buttonText }}</span>
+      <Spinner v-if="isInitializingPay" />
     </button>
   </slot>
 </template>

@@ -91,7 +91,7 @@ const payload = computed(() => ({
   firstName: customer.value.firstName,
   lastName: customer.value.lastName,
   amount: finalAmount.value,
-  onTransacation: (response: TransactionResponse) => {/* do something with the response data */},
+  onTransaction: (response: TransactionResponse) => {/* do something with the response data */},
 } satisfies InitPayPayload));
 </script>
 
