@@ -18,10 +18,10 @@ export default defineConfig({
   ],
   build: {
     lib: {
-      entry: resolve(__dirname, "src/mod.ts"),
+      entry: resolve(import.meta.dirname, "src/mod.ts"),
       name: "@gray-adeyi/alatpay-vue",
       formats: ["es"],
-      fileName: (format) => `alatpay-vue.${format}.js`,
+      fileName: (format: string) => `alatpay-vue.${format}.js`,
     },
     rollupOptions: {
       external: ["vue"],
